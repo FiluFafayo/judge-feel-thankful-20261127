@@ -19,7 +19,16 @@ TEXT = (
 )
 
 
+def validate(text: str) -> None:
+    """Check the text against the competition entry gate."""
+    if not 1 <= len(text) <= 1000:
+        raise ValueError("entry must be 1 to 1000 characters")
+    if not text.strip():
+        raise ValueError("entry must not be only whitespace")
+
+
 def main() -> None:
+    validate(TEXT)
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8", newline="\n") as f:
